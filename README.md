@@ -12,12 +12,13 @@
 ## Quick Info
 - **Client-Side Only**.
 - **Some servers** might call it **“unfair/cheating.”**
-- **Required Dependencies:** [fabric-api](https://modrinth.com/mod/fabric-api)
+- **Required Dependencies:** [fabric-api](https://modrinth.com/mod/fabric-api) If on **Fabric** or **Quilt**
 - **Fabric Version:** Use **0.19.3** (or higher if available) for it to work.
+- **Requesting Versions/Loaders:** On our [Discord](https://discord.gg/T5mMeaBDbY), if requested, we will make almost any version of this mod.
 
 ## Other
 
-- If you find a bug or would like to suggest something, do so on our [Discord](https://discord.gg/T5mMeaBDbY).
+- If you find a bug or would like to suggest something, do so on our [Discord](https://discord.gg/T5mMeaBDbY) or our [GitHub](https://github.com/Anti-Vision/auto_elytra/issues).
 - A special thanks to [NimajnebEC](https://modrinth.com/user/JTzs2O9Y), [JavaJumper](https://modrinth.com/user/6phhjVB0).
 - This is a one-man project, and it would mean the world to me if you could help out by giving suggestions, finding bugs, or even by donating; literally anything helps.
 - **Tags:** Auto Elytra, Elytra Swap, Elytra
