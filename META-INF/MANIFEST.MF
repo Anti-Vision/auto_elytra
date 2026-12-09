@@ -1,5 +1,0 @@
-Manifest-Version: 1.0
-Implementation-Title: Auto Elytra
-Implementation-Version: 2.0.0U26.3.X
-Implementation-Vendor: Anti-Vision
-
