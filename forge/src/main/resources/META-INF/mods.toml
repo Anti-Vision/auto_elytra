@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[67,)"
+license="MIT"
+
+[[mods]]
+modId="autoelytra"
+version="2.0.0U26.4.X"
+displayName="Auto Elytra"
+authors="Anti-Vision"
+logoFile="assets/autoelytra/icon.png"
+description='''Automatically swaps between an elytra and the best available chestplate.'''
+
+[[dependencies.autoelytra]]
+modId="forge"
+mandatory=true
+versionRange="[67,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.autoelytra]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.4,26.5)"
+ordering="NONE"
+side="CLIENT"
