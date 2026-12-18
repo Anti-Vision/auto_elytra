@@ -27,7 +27,7 @@
 - **Requesting Versions/Loaders:** On our [Discord](https://discord.gg/T5mMeaBDbY), if requested, we will make almost any version of this mod.
 
 ## Demo:
-<img width="720" height="405" alt="DemoAutoElytra" src="https://github.com/user-attachments/assets/8cb9cb07-c156-46be-88b7-195b6a7797bf" />
+![Demo](https://cdn.modrinth.com/data/83Rrc2aK/images/c7d0f6f438a232f6c2e62accec2d52b15c50c44e.gif)
 
 ## How It Works
 - **Automatic Swapping:** Double-jump and it just equips your Elytra so that you can fly off into the sunset. 
