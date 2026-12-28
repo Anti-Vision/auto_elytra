@@ -1,7 +1,5 @@
 <p align="center">
-  <a href="https://modrinth.com/organization/anti-vision">
-    <img src="https://i.ibb.co/q3t3hTg9/693edc2a6da01.webp" alt="Anti-Vision">
-  </a>
+  <img src="https://cdn.modrinth.com/data/83Rrc2aK/images/58c8520b2a0473cd32a607931411e2b9486c4c8a.png" alt="Auto Elytra banner">
 </p>
 
 <p align="center">
