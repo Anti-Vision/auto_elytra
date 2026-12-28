@@ -21,7 +21,7 @@
 - **Client-Side Only**.
 - **Some servers** might call it **“unfair/cheating.”**
 - **Required Dependencies:** Use [fabric-api](https://modrinth.com/mod/fabric-api) if on **Fabric** or also on **Quilt** if [QSL](https://modrinth.com/project/qvIfYCYJ) or [QAPI](https://modrinth.com/mod/qapi) isnt available.
-- **Fabric Version:** Use **0.19.3** (or higher if available) for it to work.
+- **Fabric Version:** Use **0.20.1** (or higher if available) for it to work.
 - **Requesting Versions/Loaders:** On our [Discord](https://discord.gg/T5mMeaBDbY), if requested, we will make almost any version of this mod.
 
 ## Demo:
