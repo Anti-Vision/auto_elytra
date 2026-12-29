@@ -1,4 +1,5 @@
 plugins {
+    id 'java'
     id 'net.minecraftforge.gradle' version "${forge_gradle_version}"
 }
 
@@ -10,7 +11,6 @@ minecraft {
     mappings channel: 'official', version: minecraft_version
     runs {
         client {
-            workingDirectory project.file('run')
             mods {
                 autoelytra {
                     source sourceSets.main
@@ -20,10 +20,15 @@ minecraft {
     }
 }
 
-repositories { mavenCentral() }
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
 
 dependencies {
-    minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
 }
 
 sourceSets.main.java.srcDir("../shared/src/main/java")

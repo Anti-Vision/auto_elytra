@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/Anti-Vision/auto_elytra/issues"
 
 [[mods]]
 modId="autoelytra"
-version="2.0.0U26.4.X"
+version="2.0.1U26.4"
 displayName="Auto Elytra"
 displayURL="https://modrinth.com/mod/auto_elytra"
 logoFile="assets/autoelytra/icon.png"
@@ -15,7 +15,7 @@ description='''Automatically swaps between an elytra and the best available ches
 [[dependencies.autoelytra]]
 modId="neoforge"
 type="required"
-versionRange="[26.4.0.2-beta,)"
+versionRange="[26.4.1.7-beta,)"
 ordering="NONE"
 side="CLIENT"
 

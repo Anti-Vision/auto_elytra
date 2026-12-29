@@ -11,7 +11,7 @@ public final class AutoElytraConfig {
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.comment("Auto Elytra settings").push("general");
-        START_ENABLED = builder.comment("Start every game session with auto swapping enabled.")
+        START_ENABLED = builder.comment("Initial state if no saved toggle state exists.")
                 .define("startEnabled", true);
         SWAP_TO_CHESTPLATE_ON_LAND = builder
                 .comment("Put the best chestplate back on as soon as you touch the ground.")

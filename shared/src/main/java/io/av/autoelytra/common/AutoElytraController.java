@@ -1,8 +1,14 @@
 package io.av.autoelytra.common;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Properties;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.KeyMapping;
@@ -27,7 +33,8 @@ import net.minecraft.world.inventory.ContainerInput;
 
 public final class AutoElytraController {
     private static boolean enabled = true;
-    private static boolean configApplied;
+    private static boolean stateLoaded;
+    private static Path stateFile;
     private static boolean shouldWearChestplatePreviousTick = true;
     private static boolean jumpWasDown;
     private static int doubleJumpTicksRemaining;
@@ -38,7 +45,7 @@ public final class AutoElytraController {
                             boolean configuredStartEnabled,
                             boolean swapToChestplateOnLand,
                             int doubleJumpWindowTicks) {
-        applyConfigOnce(minecraft, configuredStartEnabled);
+        loadStateOnce(minecraft, configuredStartEnabled);
         LocalPlayer player = minecraft.player;
         if (minecraft.level == null || player == null) {
             shouldWearChestplatePreviousTick = true;
@@ -49,7 +56,7 @@ public final class AutoElytraController {
 
         while (toggleKey.consumeClick()) {
             enabled = !enabled;
-            AutoElytraSettings.save(minecraft, enabled);
+            saveState();
             player.sendSystemMessage(Component.translatable(
                     enabled ? "autoelytra.enabled" : "autoelytra.disabled"));
         }
@@ -60,8 +67,7 @@ public final class AutoElytraController {
             return;
         }
 
-        boolean shouldWearChestplate = player.onGround()
-                || player.isInWater() || player.isInLava();
+        boolean shouldWearChestplate = player.onGround() || player.isInLava();
 
         if (swapToChestplateOnLand && shouldWearChestplate
                 && !shouldWearChestplatePreviousTick
@@ -87,10 +93,45 @@ public final class AutoElytraController {
         shouldWearChestplatePreviousTick = shouldWearChestplate;
     }
 
-    private static void applyConfigOnce(Minecraft minecraft, boolean startEnabled) {
-        if (!configApplied) {
-            configApplied = true;
-            enabled = AutoElytraSettings.load(minecraft, startEnabled);
+    /**
+     * Load the user's last keybind-selected state once per client process.
+     * This file is in the game instance's config directory and therefore survives
+     * world changes, disconnects, and full game restarts.
+     */
+    private static void loadStateOnce(Minecraft minecraft, boolean startEnabled) {
+        if (stateLoaded) return;
+        stateLoaded = true;
+        stateFile = minecraft.gameDirectory.toPath()
+                .resolve("config")
+                .resolve("autoelytra.properties");
+
+        Properties properties = new Properties();
+        if (Files.isRegularFile(stateFile)) {
+            try (InputStream input = Files.newInputStream(stateFile)) {
+                properties.load(input);
+                enabled = Boolean.parseBoolean(
+                        properties.getProperty("enabled", Boolean.toString(startEnabled)));
+                return;
+            } catch (IOException exception) {
+                System.err.println("[Auto Elytra] Could not load saved enabled state: "
+                        + exception.getMessage());
+            }
+        }
+        enabled = startEnabled;
+    }
+
+    private static void saveState() {
+        if (stateFile == null) return;
+        Properties properties = new Properties();
+        properties.setProperty("enabled", Boolean.toString(enabled));
+        try {
+            Files.createDirectories(stateFile.getParent());
+            try (OutputStream output = Files.newOutputStream(stateFile)) {
+                properties.store(output, "Auto Elytra client state");
+            }
+        } catch (IOException exception) {
+            System.err.println("[Auto Elytra] Could not save enabled state: "
+                    + exception.getMessage());
         }
     }
 

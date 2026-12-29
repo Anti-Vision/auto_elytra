@@ -1,10 +1,10 @@
 modLoader="javafml"
-loaderVersion="[67,)"
+loaderVersion="[68,)"
 license="MIT"
 
 [[mods]]
 modId="autoelytra"
-version="2.0.0U26.4.X"
+version="2.0.1U26.4"
 displayName="Auto Elytra"
 authors="Anti-Vision"
 logoFile="assets/autoelytra/icon.png"
@@ -13,7 +13,7 @@ description='''Automatically swaps between an elytra and the best available ches
 [[dependencies.autoelytra]]
 modId="forge"
 mandatory=true
-versionRange="[67,)"
+versionRange="[68,)"
 ordering="NONE"
 side="CLIENT"
 

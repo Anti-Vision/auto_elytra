@@ -1,0 +1,18 @@
+plugins {
+    id 'base'
+}
+
+allprojects {
+    group = 'io.av.autoelytra'
+    version = '2.0.1U26.4'
+
+    tasks.withType(AbstractCopyTask).configureEach {
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    }
+}
+
+tasks.register('buildAll') {
+    group = 'build'
+    description = 'Builds the Fabric, Forge, and NeoForge variants separately.'
+    dependsOn ':fabric:build', ':forge:build', ':neoforge:build'
+}

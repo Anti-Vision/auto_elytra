@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "autoelytra",
-  "version": "2.0.0U26.4.X",
+  "version": "2.0.1U26.4.X",
   "name": "Auto Elytra",
   "description": "Automatically swaps between an elytra and the best available chestplate.",
   "authors": [
