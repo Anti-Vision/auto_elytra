@@ -38,7 +38,7 @@ public final class AutoElytraController {
                             boolean configuredStartEnabled,
                             boolean swapToChestplateOnLand,
                             int doubleJumpWindowTicks) {
-        applyConfigOnce(configuredStartEnabled);
+        applyConfigOnce(minecraft, configuredStartEnabled);
         LocalPlayer player = minecraft.player;
         if (minecraft.level == null || player == null) {
             shouldWearChestplatePreviousTick = true;
@@ -49,6 +49,7 @@ public final class AutoElytraController {
 
         while (toggleKey.consumeClick()) {
             enabled = !enabled;
+            AutoElytraSettings.save(minecraft, enabled);
             player.sendSystemMessage(Component.translatable(
                     enabled ? "autoelytra.enabled" : "autoelytra.disabled"));
         }
@@ -86,10 +87,10 @@ public final class AutoElytraController {
         shouldWearChestplatePreviousTick = shouldWearChestplate;
     }
 
-    private static void applyConfigOnce(boolean startEnabled) {
+    private static void applyConfigOnce(Minecraft minecraft, boolean startEnabled) {
         if (!configApplied) {
             configApplied = true;
-            enabled = startEnabled;
+            enabled = AutoElytraSettings.load(minecraft, startEnabled);
         }
     }
 
